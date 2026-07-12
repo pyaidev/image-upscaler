@@ -41,9 +41,9 @@ def index():
 def run_job():
     urls = extract_urls(request.form.get("urls", ""), request.files.get("file"))
     if not urls:
-        return render_template("index.html", error="Kamida bitta to‘g‘ri HTTP(S) havola kiriting."), 400
+        return render_template("index.html", error="Добавьте хотя бы одну корректную HTTP(S)-ссылку."), 400
     if len(urls) > 1000:
-        return render_template("index.html", error="Bir urinishda 1000 tagacha rasm qabul qilinadi."), 400
+        return render_template("index.html", error="За один запуск можно обработать до 1000 изображений."), 400
 
     try:
         scale = float(request.form.get("scale", "2"))
@@ -52,7 +52,7 @@ def run_job():
         if not 1 <= scale <= 8 or (width is not None and not 16 <= width <= 10000):
             raise ValueError
     except ValueError:
-        return render_template("index.html", error="Masshtab yoki kenglik qiymati noto‘g‘ri."), 400
+        return render_template("index.html", error="Указано неверное значение масштаба или ширины."), 400
 
     job_id = uuid.uuid4().hex[:12]
     output = JOBS / job_id

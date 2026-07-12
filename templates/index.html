@@ -1,33 +1,33 @@
 <!doctype html>
-<html lang="uz">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ImageScale — rasmlarni sifatli kattalashtirish</title>
+  <title>ImageScale — качественное увеличение изображений</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <main class="shell">
     <section class="hero">
       <span class="badge">BATCH IMAGE UPSCALER</span>
-      <h1>Minglab rasmlarni<br><em>bir necha bosishda</em> kattalashtiring.</h1>
-      <p>Havolalarni kiriting. Tizim rasmlarni yuklaydi, proporsiyani saqlaydi va tayyor natijalarni bitta arxivga jamlaydi.</p>
-      <div class="facts"><span>✓ Proporsiya saqlanadi</span><span>✓ JPG, PNG, WebP</span><span>✓ CSV hisobot</span></div>
+      <h1>Увеличивайте тысячи изображений<br><em>в несколько кликов.</em></h1>
+      <p>Добавьте ссылки — система загрузит изображения, сохранит пропорции и соберёт готовые результаты в один архив.</p>
+      <div class="facts"><span>✓ Сохранение пропорций</span><span>✓ JPG, PNG, WebP</span><span>✓ Отчёт CSV</span></div>
     </section>
     <section class="card">
-      <div class="step">01 <span>Rasm havolalari</span></div>
+      <div class="step">01 <span>Ссылки на изображения</span></div>
       {% if error %}<div class="error">{{ error }}</div>{% endif %}
       <form action="{{ url_for('run_job') }}" method="post" enctype="multipart/form-data">
-        <label for="urls">Har bir havolani yangi qatordan kiriting</label>
+        <label for="urls">Каждая ссылка — с новой строки</label>
         <textarea id="urls" name="urls" rows="8" placeholder="https://example.com/image-1.jpg&#10;https://example.com/image-2.png"></textarea>
-        <div class="or"><span>yoki</span></div>
-        <label class="upload">CSV / TXT faylni tanlang<input type="file" name="file" accept=".csv,.txt"></label>
+        <div class="or"><span>или</span></div>
+        <label class="upload">Выбрать файл CSV / TXT<input type="file" name="file" accept=".csv,.txt"></label>
         <div class="grid">
-          <div><label for="scale">Kattalashtirish</label><select id="scale" name="scale"><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></div>
-          <div><label for="width">Aniq kenglik <small>(ixtiyoriy)</small></label><input id="width" name="width" type="number" min="16" max="10000" placeholder="masalan, 1600"></div>
+          <div><label for="scale">Увеличение</label><select id="scale" name="scale"><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></div>
+          <div><label for="width">Точная ширина <small>(необязательно)</small></label><input id="width" name="width" type="number" min="16" max="10000" placeholder="например, 1600"></div>
         </div>
-        <button type="submit" onclick="this.textContent='Rasmlar ishlanmoqda…'">Qayta ishlashni boshlash <b>→</b></button>
-        <p class="note">Bir urinishda 1000 tagacha havola. Jarayon vaqtida sahifani yopmang.</p>
+        <button type="submit" onclick="this.textContent='Изображения обрабатываются…'">Начать обработку <b>→</b></button>
+        <p class="note">До 1000 ссылок за один запуск. Не закрывайте страницу во время обработки.</p>
       </form>
     </section>
   </main>
