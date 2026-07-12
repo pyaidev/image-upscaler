@@ -1,0 +1,4 @@
+Pillow>=10.0,<12
+requests>=2.31,<3
+Flask>=3.0,<4
+gunicorn>=22,<24

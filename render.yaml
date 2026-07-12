@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: image-scale-web
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 8 --timeout 300
+    healthCheckPath: /health
