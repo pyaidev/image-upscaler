@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import csv
 import io
+import os
 import shutil
 import uuid
 import zipfile
@@ -15,7 +16,7 @@ from upscale import process
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024
-JOBS = Path("web_jobs")
+JOBS = Path(os.environ.get("TMPDIR", "/tmp")) / "image-upscaler-jobs"
 JOBS.mkdir(exist_ok=True)
 
 
